@@ -663,7 +663,7 @@ Dựa vào bảng số liệu trên, giáo viên toán có thể nhận định 
 <section class="cau" id="c22" data-n="22" data-loai="sa" data-da="36"><header><span class="so">Câu 6</span></header><div class="de">Với $a,b,c$ là các số thực thỏa mãn $\dfrac38&lt;a&lt;1$; $\dfrac13&lt;b&lt;1$; $\dfrac18&lt;c&lt;1$. Tính giá trị nhỏ nhất của biểu thức $P=4\log_a\left(\dfrac{3b}{4}-\dfrac14\right)+3\log_b\left(\dfrac{c}{2}-\dfrac{1}{16}\right)+6\log_c\left(\dfrac{a}{2}-\dfrac{3}{16}\right)$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Ta có $\dfrac{3b-1}{4}\le b^3$ vì $b^3-\dfrac{3b-1}{4}=\dfrac{(b+1)(2b-1)^2}{4}\ge0$; $\dfrac{c}{2}-\dfrac{1}{16}\le c^2$ vì hiệu hai vế là $\left(c-\dfrac14\right)^2$; $\dfrac{a}{2}-\dfrac{3}{16}\le a^4$ vì $a^4-\dfrac{a}{2}+\dfrac{3}{16}=\dfrac{(2a-1)^2(4a^2+4a+3)}{16}\ge0$. Vì các cơ số đều nhỏ hơn $1$ nên $P\ge12\log_a b+6\log_b c+24\log_c a$. Theo bất đẳng thức Cô-si, vế phải không nhỏ hơn $3\sqrt[3]{12\cdot6\cdot24\log_a b\log_b c\log_c a}=36$. Dấu bằng xảy ra khi $a=b=\dfrac12$, $c=\dfrac14$. Vậy giá trị nhỏ nhất của $P$ là $36$.</div></section>
 </main>
 <footer>GV: Nguyễn Văn Trọng — Trường THPT Đắk Glong, Lâm Đồng</footer>
-<script id="du-lieu" type="application/json">{"ban": "trinh-chieu", "ma": "chuyen-tran-phu-tn2025-2026-lan1", "ten": "THPT chuyên Trần Phú Hải Phòng · Thi thử TN 2025-2026 lần 1", "phut": 90, "gas": "", "tong": 10.0, "coTuLuan": false}</script>
+<script id="du-lieu" type="application/json">{"ban": "trinh-chieu", "ma": "chuyen-tran-phu-tn2025-2026-lan1", "ten": "THPT chuyên Trần Phú Hải Phòng · Thi thử TN 2025-2026 lần 1", "phut": 90, "gas": "", "hienLG": false, "tong": 10.0, "coTuLuan": false}</script>
 <script>
 (function(){
 'use strict';
@@ -783,16 +783,19 @@ function lamBai(){
       moLG(c,true)});
     kq.scrollIntoView()}
   function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  function tuCham(){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});return o}
+  /* hienLG: gửi lỗi vẫn hiện kết quả tự chấm + đáp án/lời giải, bài giữ trên máy chờ gửi lại (chống trùng bằng mã lượt) */
+  function loiGui(x){if(D.hienLG){st.choGui=1;ghi(st);ra(tuCham());kq.append(tao('p','',x));nut('Gửi lại',cham,kq,'nutto')}else cho(x,true)}
   var dang=false;
   function cham(){
-    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
-    if(dang)return;dang=true;cho('Đang gửi bài…');
+    if(!D.gas){ra(tuCham());return}
+    if(dang)return;dang=true;if(!(D.hienLG&&st.kq))cho('Đang gửi bài…');
     /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
-    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
-    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
-    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
-  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
-  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,tenDe:D.ten,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)loiGui('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.');else{delete st.choGui;ra(o);if(D.hienLG)kq.append(tao('p','','Đã gửi điểm về bảng điểm của giáo viên.'))}})
+    .catch(function(){dang=false;loiGui('Chưa gửi được điểm về bảng của giáo viên, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.')})}
+  window.addEventListener('online',function(){if(st.nop&&(!st.kq||st.choGui))cham()});
+  if(st.nop){chay();khoaBai();if(st.choGui){ra(tuCham());cham()}else if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
 /* ===== Trình chiếu ===== */
 function trinhChieu(){
   var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
