@@ -456,7 +456,7 @@ Khoảng biến thiên của mẫu số liệu ghép nhóm trên là</div><div c
 <section class="cau" id="c22" data-n="22" data-loai="sa" data-da="604"><header><span class="so">Câu 6</span></header><div class="de">Cho đa giác đều $A_1A_2\ldots A_{36}$ nội tiếp đường tròn $(O;2)$. Chọn ngẫu nhiên đồng thời ba đỉnh trong $36$ đỉnh của đa giác. Biết xác suất để ba đỉnh được chọn là ba đỉnh của một tam giác vuông có diện tích bằng một số nguyên là $\dfrac{a}{b}$, với $a,b\in\mathbb{N}^{*}$ và $\dfrac{a}{b}$ là phân số tối giản. Tính $a+b$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Tam giác vuông nội tiếp đường tròn phải có cạnh huyền là một đường kính, có $18$ đường kính như vậy. Với một đường kính cố định, đỉnh thứ ba cách một đầu đường kính $k$ bước ($1\le k\le17$) ở mỗi phía thì diện tích tam giác là $4\left|\sin\dfrac{k\pi}{18}\right|$; diện tích này là số nguyên khi $k=3$, $k=9$ hoặc $k=15$, tức là có $6$ vị trí cho đỉnh thứ ba. Số tam giác thuận lợi là $18\cdot6=108$, tổng số cách chọn là $C_{36}^3=7140$, xác suất là $\dfrac{108}{7140}=\dfrac{9}{595}$. Vậy $a+b=9+595=604$.</div></section>
 </main>
 <footer>GV: Nguyễn Văn Trọng — Trường THPT Đắk Glong, Lâm Đồng</footer>
-<script id="du-lieu" type="application/json">{"ban": "trinh-chieu", "ma": "bac-ninh-tn2027-lan1-2008", "ten": "Cụm chuyên môn số 1 Sở GD&ĐT TP. Bắc Ninh · Thi thử TN 2027 lần 1 · Mã đề 2008", "phut": 90, "gas": "", "tong": 10.0, "coTuLuan": false}</script>
+<script id="du-lieu" type="application/json">{"ban": "trinh-chieu", "ma": "bac-ninh-tn2027-lan1-2008", "ten": "Cụm chuyên môn số 1 Sở GD&ĐT TP. Bắc Ninh · Thi thử TN 2027 lần 1 · Mã đề 2008", "phut": 90, "gas": "", "hienLG": false, "tong": 10.0, "coTuLuan": false}</script>
 <script>
 (function(){
 'use strict';
@@ -576,16 +576,19 @@ function lamBai(){
       moLG(c,true)});
     kq.scrollIntoView()}
   function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  function tuCham(){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});return o}
+  /* hienLG: gửi lỗi vẫn hiện kết quả tự chấm + đáp án/lời giải, bài giữ trên máy chờ gửi lại (chống trùng bằng mã lượt) */
+  function loiGui(x){if(D.hienLG){st.choGui=1;ghi(st);ra(tuCham());kq.append(tao('p','',x));nut('Gửi lại',cham,kq,'nutto')}else cho(x,true)}
   var dang=false;
   function cham(){
-    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
-    if(dang)return;dang=true;cho('Đang gửi bài…');
+    if(!D.gas){ra(tuCham());return}
+    if(dang)return;dang=true;if(!(D.hienLG&&st.kq))cho('Đang gửi bài…');
     /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
-    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
-    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
-    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
-  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
-  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,tenDe:D.ten,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)loiGui('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.');else{delete st.choGui;ra(o);if(D.hienLG)kq.append(tao('p','','Đã gửi điểm về bảng điểm của giáo viên.'))}})
+    .catch(function(){dang=false;loiGui('Chưa gửi được điểm về bảng của giáo viên, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.')})}
+  window.addEventListener('online',function(){if(st.nop&&(!st.kq||st.choGui))cham()});
+  if(st.nop){chay();khoaBai();if(st.choGui){ra(tuCham());cham()}else if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
 /* ===== Trình chiếu ===== */
 function trinhChieu(){
   var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);

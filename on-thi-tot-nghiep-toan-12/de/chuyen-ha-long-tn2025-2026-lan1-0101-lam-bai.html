@@ -484,7 +484,7 @@ Tính độ lệch chuẩn của mẫu số liệu ghép nhóm trên (kết qu�
 <section class="cau" id="c22" data-n="22" data-loai="sa" data-da="22"><header><span class="so">Câu 6</span></header><div class="de">Mèo Táo có mở một cửa hàng sách và đang cần tuyển nhân viên trông coi cửa hàng. Để tuyển nhân viên đòi hỏi có khả năng tư duy và suy luận tốt; Táo đưa ra thử thách như sau: Bộ truyện tranh thám tử Kenichi gồm $44$ tập đang được sắp xếp từ $1$ tới $44$ trên giá (giả sử đang tính từ trái qua phải và tất cả cuốn truyện được sắp xếp cùng chiều). Yêu cầu hãy thực hiện việc sắp xếp các tập truyện theo trình tự ngược lại từ $44$ tới $1$ theo quy tắc: đổi chỗ $2$ tập truyện đang xếp liên tiếp sẽ bị tính $1$ điểm; đổi chỗ $2$ tập truyện mà ở giữa chúng có $3$ tập khác thì không bị tính điểm. Bạn An muốn ứng tuyển vào nhân viên cửa hàng. Hỏi điểm số của An nhỏ nhất là bao nhiêu điểm để thực hiện được thử thách trên.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đổi chỗ hai tập cách nhau $3$ tập khác là đổi chỗ hai vị trí cách nhau $4$, nên không làm thay đổi tính chẵn lẻ của vị trí của mỗi tập; đổi chỗ hai tập liên tiếp làm thay đổi tính chẵn lẻ của vị trí của đúng hai tập đó. Trong thứ tự ngược lại, tập ở vị trí $i$ phải tới vị trí $45-i$, ngược tính chẵn lẻ với $i$, nên cả $44$ tập đều phải đổi tính chẵn lẻ của vị trí ít nhất một lần. Mỗi lần đổi chỗ liên tiếp xử lí được hai tập, vậy cần ít nhất $\dfrac{44}{2}=22$ điểm. Số điểm này đạt được: các lần đổi chỗ miễn phí cho phép hoán vị tùy ý các tập trong cùng một lớp vị trí đồng dư theo mô-đun $4$. Ghép mỗi tập chẵn thuộc lớp $0$ với một tập lẻ thuộc lớp $1$, đưa cặp tới hai vị trí $4$, $5$ bằng các lần đổi chỗ miễn phí, đổi chỗ liên tiếp một lần rồi đưa hai tập về đúng vị trí cuối bằng các lần đổi chỗ miễn phí, xếp từ hai đầu vào để không động vào các tập đã đặt đúng chỗ; làm tương tự với các tập lớp $2$ và lớp $3$ tại hai vị trí $6$, $7$. Tổng cộng có $11+11=22$ lần đổi chỗ liên tiếp. Vậy điểm số nhỏ nhất là $22$.</div></section>
 </main>
 <footer>GV: Nguyễn Văn Trọng — Trường THPT Đắk Glong, Lâm Đồng</footer>
-<script id="du-lieu" type="application/json">{"ban": "lam-bai", "ma": "chuyen-ha-long-tn2025-2026-lan1-0101", "ten": "THPT chuyên Hạ Long · Thi thử TN 2025-2026 lần 1 · Mã đề 0101", "phut": 90, "gas": "", "tong": 10.0, "coTuLuan": false}</script>
+<script id="du-lieu" type="application/json">{"ban": "lam-bai", "ma": "chuyen-ha-long-tn2025-2026-lan1-0101", "ten": "THPT chuyên Hạ Long · Thi thử TN 2025-2026 lần 1 · Mã đề 0101", "phut": 90, "gas": "https://script.google.com/macros/s/AKfycbzpJYaiVzRi8UDGLg6lYhrd5OaIysmnyo6HvcxsQ4r84SqkIU2kWCy7_TFfu-cdZ5Gm-g/exec", "hienLG": true, "tong": 10.0, "coTuLuan": false}</script>
 <script>
 (function(){
 'use strict';
@@ -604,16 +604,19 @@ function lamBai(){
       moLG(c,true)});
     kq.scrollIntoView()}
   function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  function tuCham(){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});return o}
+  /* hienLG: gửi lỗi vẫn hiện kết quả tự chấm + đáp án/lời giải, bài giữ trên máy chờ gửi lại (chống trùng bằng mã lượt) */
+  function loiGui(x){if(D.hienLG){st.choGui=1;ghi(st);ra(tuCham());kq.append(tao('p','',x));nut('Gửi lại',cham,kq,'nutto')}else cho(x,true)}
   var dang=false;
   function cham(){
-    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
-    if(dang)return;dang=true;cho('Đang gửi bài…');
+    if(!D.gas){ra(tuCham());return}
+    if(dang)return;dang=true;if(!(D.hienLG&&st.kq))cho('Đang gửi bài…');
     /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
-    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
-    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
-    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
-  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
-  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,tenDe:D.ten,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)loiGui('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.');else{delete st.choGui;ra(o);if(D.hienLG)kq.append(tao('p','','Đã gửi điểm về bảng điểm của giáo viên.'))}})
+    .catch(function(){dang=false;loiGui('Chưa gửi được điểm về bảng của giáo viên, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.')})}
+  window.addEventListener('online',function(){if(st.nop&&(!st.kq||st.choGui))cham()});
+  if(st.nop){chay();khoaBai();if(st.choGui){ra(tuCham());cham()}else if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
 /* ===== Trình chiếu ===== */
 function trinhChieu(){
   var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
