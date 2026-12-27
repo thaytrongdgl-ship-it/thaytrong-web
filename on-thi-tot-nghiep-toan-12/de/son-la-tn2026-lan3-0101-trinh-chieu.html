@@ -703,7 +703,7 @@ Khẳng định nào sau đây đúng?</div><div class="pa cot2" role="group" ar
 <section class="cau" id="c22" data-n="22" data-loai="sa" data-da="41"><header><span class="so">Câu 6</span></header><div class="de">Năm 2016, trong chiến dịch mang tên “Niềm tự hào cuối cùng của loài người”, kỳ thủ cờ vây số một thế giới Lee Sedol đã có trận đấu lịch sử với trí tuệ nhân tạo AlphaGo. Một trò chơi mô phỏng trận đấu này có luật như sau: Điểm khởi đầu của kỳ thủ là $2$. Trong mỗi ván đấu, nếu thắng kỳ thủ được cộng $1$ điểm, nếu hòa điểm số không thay đổi, nếu thua bị trừ $1$ điểm. Trận đấu kết thúc ngay khi kỳ thủ đạt $3$ điểm (giành chiến thắng) hoặc $0$ điểm (thất bại). Giả sử xác suất mỗi ván thắng, hòa, thua của kỳ thủ lần lượt là $\dfrac14$, $\dfrac14$, $\dfrac12$ và kết quả các ván đấu là độc lập với nhau. Xác suất để trận đấu kết thúc sau đúng $6$ ván và kỳ thủ là người giành chiến thắng là $p$. Tính $4096p$.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Gọi $x_n$, $y_n$ lần lượt là xác suất kỳ thủ có $2$ điểm, $1$ điểm sau $n$ ván và trận đấu chưa kết thúc. Ta có $x_0=1$, $y_0=0$ và $x_{n+1}=\dfrac14x_n+\dfrac14y_n$, $y_{n+1}=\dfrac12x_n+\dfrac14y_n$. Tính lần lượt được $x_1=\dfrac14$, $x_2=\dfrac{3}{16}$, $x_3=\dfrac{7}{64}$, $x_4=\dfrac{17}{256}$, $x_5=\dfrac{41}{1024}$. Để trận đấu kết thúc sau đúng $6$ ván với chiến thắng của kỳ thủ, sau $5$ ván kỳ thủ phải có $2$ điểm và ván thứ sáu phải thắng, nên $p=x_5\cdot\dfrac14=\dfrac{41}{4096}$. Vậy $4096p=41$.</div></section>
 </main>
 <footer>GV: Nguyễn Văn Trọng — Trường THPT Đắk Glong, Lâm Đồng</footer>
-<script id="du-lieu" type="application/json">{"ban": "trinh-chieu", "ma": "son-la-tn2026-lan3-0101", "ten": "Sở GD&ĐT tỉnh Sơn La · Thi thử TN 2026 lần 3 · Mã đề 0101", "phut": 90, "gas": "", "tong": 10.0, "coTuLuan": false}</script>
+<script id="du-lieu" type="application/json">{"ban": "trinh-chieu", "ma": "son-la-tn2026-lan3-0101", "ten": "Sở GD&ĐT tỉnh Sơn La · Thi thử TN 2026 lần 3 · Mã đề 0101", "phut": 90, "gas": "", "hienLG": false, "tong": 10.0, "coTuLuan": false}</script>
 <script>
 (function(){
 'use strict';
@@ -823,16 +823,19 @@ function lamBai(){
       moLG(c,true)});
     kq.scrollIntoView()}
   function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  function tuCham(){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});return o}
+  /* hienLG: gửi lỗi vẫn hiện kết quả tự chấm + đáp án/lời giải, bài giữ trên máy chờ gửi lại (chống trùng bằng mã lượt) */
+  function loiGui(x){if(D.hienLG){st.choGui=1;ghi(st);ra(tuCham());kq.append(tao('p','',x));nut('Gửi lại',cham,kq,'nutto')}else cho(x,true)}
   var dang=false;
   function cham(){
-    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
-    if(dang)return;dang=true;cho('Đang gửi bài…');
+    if(!D.gas){ra(tuCham());return}
+    if(dang)return;dang=true;if(!(D.hienLG&&st.kq))cho('Đang gửi bài…');
     /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
-    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
-    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
-    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
-  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
-  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,tenDe:D.ten,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)loiGui('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.');else{delete st.choGui;ra(o);if(D.hienLG)kq.append(tao('p','','Đã gửi điểm về bảng điểm của giáo viên.'))}})
+    .catch(function(){dang=false;loiGui('Chưa gửi được điểm về bảng của giáo viên, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.')})}
+  window.addEventListener('online',function(){if(st.nop&&(!st.kq||st.choGui))cham()});
+  if(st.nop){chay();khoaBai();if(st.choGui){ra(tuCham());cham()}else if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
 /* ===== Trình chiếu ===== */
 function trinhChieu(){
   var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
