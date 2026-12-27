@@ -739,7 +739,7 @@ Tính thể tích phần đá mà nghệ nhân đã gọt bỏ đi để tạo n
 </div></div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Đặt $BD$ làm trục $Ox$ với $B(0;0;0)$, $D(5;0;0)$, điểm $A$ nằm trong mặt phẳng $(Oxy)$ và điểm $C$ nằm trong mặt phẳng $(Oxz)$ vì hai mặt phẳng $(ABD)$, $(CBD)$ vuông góc. Từ $AB=3$, $AD=4$ được $A\left(\dfrac95;\dfrac{12}{5};0\right)$; từ $CB=4$, $CD=3$ được $C\left(\dfrac{16}{5};0;\dfrac{12}{5}\right)$. Hai đường thẳng $AB$, $CD$ có vectơ chỉ phương lần lượt cùng phương với $(-3;-4;0)$ và $(3;0;-4)$, một vectơ pháp tuyến chung là $(4;-3;3)$. Khoảng cách giữa chúng là $\dfrac{\left|\overrightarrow{AC}\cdot(4;-3;3)\right|}{\sqrt{34}}=\dfrac{20}{\sqrt{34}}\approx3{,}43$ cm.</div></section>
 </main>
 <footer>GV: Nguyễn Văn Trọng — Trường THPT Đắk Glong, Lâm Đồng</footer>
-<script id="du-lieu" type="application/json">{"ban": "lam-bai", "ma": "phan-boi-chau-tn2025-2026", "ten": "THPT Phan Bội Châu Khánh Hòa · Thi thử TN 2025-2026", "phut": 90, "gas": "", "tong": 10.0, "coTuLuan": false}</script>
+<script id="du-lieu" type="application/json">{"ban": "lam-bai", "ma": "phan-boi-chau-tn2025-2026", "ten": "THPT Phan Bội Châu Khánh Hòa · Thi thử TN 2025-2026", "phut": 90, "gas": "https://script.google.com/macros/s/AKfycbzpJYaiVzRi8UDGLg6lYhrd5OaIysmnyo6HvcxsQ4r84SqkIU2kWCy7_TFfu-cdZ5Gm-g/exec", "hienLG": true, "tong": 10.0, "coTuLuan": false}</script>
 <script>
 (function(){
 'use strict';
@@ -859,16 +859,19 @@ function lamBai(){
       moLG(c,true)});
     kq.scrollIntoView()}
   function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  function tuCham(){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});return o}
+  /* hienLG: gửi lỗi vẫn hiện kết quả tự chấm + đáp án/lời giải, bài giữ trên máy chờ gửi lại (chống trùng bằng mã lượt) */
+  function loiGui(x){if(D.hienLG){st.choGui=1;ghi(st);ra(tuCham());kq.append(tao('p','',x));nut('Gửi lại',cham,kq,'nutto')}else cho(x,true)}
   var dang=false;
   function cham(){
-    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
-    if(dang)return;dang=true;cho('Đang gửi bài…');
+    if(!D.gas){ra(tuCham());return}
+    if(dang)return;dang=true;if(!(D.hienLG&&st.kq))cho('Đang gửi bài…');
     /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
-    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
-    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
-    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
-  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
-  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,tenDe:D.ten,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)loiGui('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.');else{delete st.choGui;ra(o);if(D.hienLG)kq.append(tao('p','','Đã gửi điểm về bảng điểm của giáo viên.'))}})
+    .catch(function(){dang=false;loiGui('Chưa gửi được điểm về bảng của giáo viên, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.')})}
+  window.addEventListener('online',function(){if(st.nop&&(!st.kq||st.choGui))cham()});
+  if(st.nop){chay();khoaBai();if(st.choGui){ra(tuCham());cham()}else if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
 /* ===== Trình chiếu ===== */
 function trinhChieu(){
   var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
